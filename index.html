@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Grivin Muyaka is a data engineer working on SQL Server warehouses, ETL, data quality and business intelligence. Based in Nairobi; available for remote work.">
+<meta name="description" content="Grivin Muyaka is a data engineer working on SQL Server warehouses, ETL incident investigation, data analysis, Power BI and workflow automation. Based in Nairobi; available for remote work.">
 <title>Grivin Muyaka — Data Engineer</title>
 <link rel="stylesheet" href="./style.css">
 </head>
@@ -15,19 +15,19 @@
 <p class="kicker">Data engineering <span>/</span> Business intelligence</p>
 <h1 id="intro-title">Juma Grivin<br>Muyaka<span>.</span></h1>
 <p class="lede">I work on the data behind the dashboard.</p>
-<p class="bio">I build and support SQL Server data warehouse pipelines, troubleshoot ETL failures, and reconcile source data against what reaches the report. In telecom, that means keeping telecom reporting dependable when files arrive late, loads fail, or the numbers don’t agree.</p>
+<p class="bio">I build and support SQL Server data warehouse pipelines. When a load fails or a dashboard number looks off, I trace the data back to the source, explain what happened, and check that the fix holds. I also build Power BI reporting and automate recurring work with Python and n8n.</p>
 <div class="hero-links"><a class="button" href="#projects">See my work</a><a class="under" href="#contact">Get in touch</a></div>
 </div>
 <figure class="portrait"><img src="./assets/grivin-muyaka.jpeg" alt="Professional portrait of Juma Grivin Muyaka in a navy suit and tie" width="1139" height="1415"><figcaption><strong>Grivin Muyaka</strong><span>Nairobi, Kenya <span class="slash">/</span> Working remotely</span></figcaption></figure>
 </section>
 <section class="work" id="projects" aria-labelledby="work-title">
-<div class="section-title"><p class="kicker">Selected work</p><h2 id="work-title">In the warehouse</h2></div>
-<article class="feature">
-<div class="feature-text"><p class="kicker">Telecom <span>/</span> Data quality</p><h3>When the usage totals don’t match</h3><p>A dashboard variance can come from a late batch, a missing source file, or a transformation error. The fix depends on knowing where the difference first appears.</p><p>I compare counts across source, processing and reporting, bucket them by hour, and trace the first mismatch. After a recovery, I repeat the comparison before telling the reporting team the data is ready.</p><p class="stack">SQL Server · T-SQL · SSIS · SQL Server Agent</p></div>
+<div class="section-title"><p class="kicker">Selected work</p><h2 id="work-title">From pipeline to report</h2><p><a class="under" href="#telecom-reconciliation">Reconciliation case study</a> · <a class="under" href="#pipeline-recovery">ETL incident analysis</a> · <a class="under" href="#data-analysis">Reporting and analysis</a></p></div>
+<article class="feature" id="telecom-reconciliation">
+<div class="feature-text"><p class="kicker">Data quality <span>/</span> Root-cause analysis</p><h3>When the usage totals don’t match</h3><p>When usage totals drop unexpectedly, I compare raw usage, rated records and reporting totals by hour. I check the same weekday in prior weeks to see whether it’s a normal pattern or a gap worth tracing.</p><p>On one investigation, the missing hours were already absent in staging. That narrowed the issue to the upstream file handoff rather than the dashboard. After a recovery, I repeat the source-to-report comparison before calling the data ready.</p><p class="stack">SQL Server · T-SQL · SSIS · SQL Server Agent</p></div>
 <figure class="sample"><figcaption><strong>Hourly reconciliation</strong><span>Illustrative data</span></figcaption>
 <table aria-label="Illustrative telecom reconciliation, not client data"><thead><tr><th scope="col">Hour</th><th scope="col">Source</th><th scope="col">Reporting</th><th scope="col">Gap</th></tr></thead><tbody><tr><th scope="row">08:00</th><td>1,240</td><td>1,240</td><td>0</td></tr><tr class="flag"><th scope="row">09:00</th><td>1,512</td><td>1,210</td><td>302</td></tr><tr><th scope="row">10:00</th><td>1,460</td><td>1,460</td><td>0</td></tr></tbody></table>
 <p class="sample-note">Start at 09:00. Compare the intermediate stage before rerunning the load.</p>
-<details><summary>Read the SQL example</summary><pre><code>SELECT
+<details id="reconciliation-sql"><summary>Read the SQL example</summary><pre><code>SELECT
     COALESCE(s.hour_start, r.hour_start) AS hour_start,
     COALESCE(s.total_rows, 0) AS source_rows,
     COALESCE(r.total_rows, 0) AS reporting_rows,
@@ -42,24 +42,34 @@ WHERE s.hour_start IS NULL
 ORDER BY hour_start;</code></pre><p>Example assumes one aggregate row per hour on each side. The outer join also catches an hour missing entirely from one side.</p></details>
 </figure>
 </article>
-<article class="work-row">
-<div class="row-label"><p class="kicker">Business intelligence</p><p class="stack">Power BI · SQL · Excel</p></div>
-<div><h3>Make reporting definitions repeatable</h3><p>I turn operational questions into SQL datasets for reporting and Power BI, document how measures are calculated, and validate the output against its source so teams can explain what changed.</p></div>
+<article class="work-row" id="pipeline-recovery">
+<div class="row-label"><p class="kicker">Production ETL</p><p class="stack">SSIS · SQL Server Agent · SSMS · Redgate Monitor</p></div>
+<div><h3>Trace a failed or delayed warehouse load</h3><p>I start with SQL Server Agent history and SSIS execution logs to find the failed step or the upstream job it’s waiting on. Then I check file arrival and staging counts to establish what loaded, what didn’t, and which reports are affected.</p><p>After a rerun or restart, I reconcile the affected window before reporting recovery. My handoff separates the cause, the impact, and what’s still waiting to catch up.</p></div>
+</article>
+<article class="work-row" id="data-analysis">
+<div class="row-label"><p class="kicker">Business intelligence</p><p class="stack">Power BI · SQL · Excel · SPSS</p></div>
+<div><h3>Explain what moved in the numbers</h3><p>I use SQL and Excel to compare periods, break variances down by hour or category, and drill to individual records when totals don’t explain the difference. For recurring Power BI reports, I document what each measure counts, what it excludes, and how it ties back to the source.</p><p>For statistical work in SPSS, I check missing and inconsistent values, compare results before and after cleaning, and report where the conclusion changes with the sample.</p></div>
 </article>
 <article class="work-row">
 <div class="row-label"><p class="kicker">Database administration</p><p class="stack">Python · Databases · CRM</p></div>
-<div><h3>Take manual steps out of reporting</h3><p>In a database administration role, I built Python integrations between databases, CRM tools, and operational systems to automate synchronization and recurring reports. I also worked on backup, recovery, and access controls.</p></div>
+<div><h3>Move repeatable work into scripts</h3><p>I built Python integrations that synced database and CRM records and automated recurring reporting steps. I also handled database backup, recovery and access controls in that role.</p></div>
 </article>
 <article class="work-row">
 <div class="row-label"><p class="kicker">Workflow automation</p><p class="stack">n8n · Webhooks · REST APIs</p></div>
-<div><h3>Qualify a lead before it reaches the CRM</h3><p>I built an n8n workflow that receives form submissions, enriches each lead, applies qualification rules, and looks up the record before deciding whether to create or update it. I tested the intake and CRM steps.</p></div>
+<div><h3>Qualify a lead before it reaches the CRM</h3><p>I built an n8n workflow that receives a form submission, enriches the lead, and applies qualification rules. Before writing to the CRM, it checks for a matching record so repeat submissions can update it rather than create a duplicate. I tested the form intake and CRM steps end to end.</p></div>
 </article>
+</section>
+<section class="work" id="toolkit" aria-labelledby="toolkit-title">
+<div class="section-title"><p class="kicker">Toolkit</p><h2 id="toolkit-title">What I use, and why</h2></div>
+<article class="work-row"><div class="row-label"><p class="kicker">Build and maintain</p></div><div><p><strong>SQL Server, T-SQL and SSIS</strong> for warehouse loads, transformations, reconciliation and data quality checks.</p></div></article>
+<article class="work-row"><div class="row-label"><p class="kicker">Analyze and explain</p></div><div><p><strong>Power BI, Excel and SPSS</strong> for reporting, variance analysis and statistical checks.</p></div></article>
+<article class="work-row"><div class="row-label"><p class="kicker">Connect and automate</p></div><div><p><strong>Python, n8n, webhooks and REST APIs</strong> for CRM integrations, data sync and recurring tasks.</p></div></article>
 </section>
 <section class="about" id="about" aria-labelledby="about-title">
 <div><p class="kicker">About</p><h2 id="about-title">Where I work</h2><p>I’m based in Nairobi and interested in fully remote data engineering, BI, and technical delivery work. I also take on scoped ETL, reporting, and integration projects.</p></div>
 <dl>
-<div><dt>Telecom operator</dt><dd>BI Platform Engineer · May 2023–present</dd><dd>Production ETL, warehouse reconciliation, and reporting reliability.</dd></div>
-<div><dt>Venture firm</dt><dd>Freelance Forward-Deployed Engineer · 2026–present</dd><dd>Translate operations requirements into workflow tests and support PostgreSQL migration planning.</dd></div>
+<div><dt>Telecom operator</dt><dd>BI / Data Engineer · Current</dd><dd>Production ETL, warehouse reconciliation, and reporting reliability.</dd></div>
+<div><dt>Venture firm</dt><dd>Freelance Forward-Deployed Engineer · 2026–present</dd><dd>Turn operations requirements into working features and test plans. For a PostgreSQL migration, I helped plan backup, validation and rollback.</dd></div>
 <div><dt>Education</dt><dd>BSc Information Technology, Technical University of Mombasa</dd><dd>MSc Data Science &amp; Analytics, Strathmore University · in progress</dd></div>
 </dl>
 </section>
